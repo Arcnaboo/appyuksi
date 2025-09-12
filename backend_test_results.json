@@ -1,0 +1,100 @@
+{
+  "timestamp": "2025-09-12T17:06:30.275731",
+  "backend_url": "https://yuksi-tasima.preview.emergentagent.com/api",
+  "total_tests": 13,
+  "passed": 13,
+  "failed": 0,
+  "results": [
+    {
+      "test": "User Registration",
+      "success": true,
+      "message": "User registered successfully",
+      "details": null,
+      "timestamp": "2025-09-12T17:06:29.606473"
+    },
+    {
+      "test": "User Login",
+      "success": true,
+      "message": "Login successful, JWT token received",
+      "details": "User: Test Courier",
+      "timestamp": "2025-09-12T17:06:29.850096"
+    },
+    {
+      "test": "Invalid Login",
+      "success": true,
+      "message": "Correctly rejected invalid credentials",
+      "details": null,
+      "timestamp": "2025-09-12T17:06:30.092895"
+    },
+    {
+      "test": "Unauthorized Access",
+      "success": true,
+      "message": "Correctly rejected request without token",
+      "details": null,
+      "timestamp": "2025-09-12T17:06:30.102790"
+    },
+    {
+      "test": "Get Profile",
+      "success": true,
+      "message": "Profile retrieved successfully",
+      "details": "Name: Test Courier, Phone: +90 555 123 4567",
+      "timestamp": "2025-09-12T17:06:30.111341"
+    },
+    {
+      "test": "Job Creation",
+      "success": true,
+      "message": "Job created successfully",
+      "details": "Job ID: c1a4ab2a-3f46-4cae-a7d7-699fa0112a19",
+      "timestamp": "2025-09-12T17:06:30.120063"
+    },
+    {
+      "test": "Get Nearby Jobs",
+      "success": true,
+      "message": "Retrieved 1 jobs, 1 available",
+      "details": null,
+      "timestamp": "2025-09-12T17:06:30.170225"
+    },
+    {
+      "test": "Job Acceptance",
+      "success": true,
+      "message": "Job accepted successfully",
+      "details": null,
+      "timestamp": "2025-09-12T17:06:30.180837"
+    },
+    {
+      "test": "Status Update (en_route)",
+      "success": true,
+      "message": "Status updated to en_route",
+      "details": null,
+      "timestamp": "2025-09-12T17:06:30.194803"
+    },
+    {
+      "test": "Status Update (delivered)",
+      "success": true,
+      "message": "Status updated to delivered",
+      "details": null,
+      "timestamp": "2025-09-12T17:06:30.205245"
+    },
+    {
+      "test": "Status Update (completed)",
+      "success": true,
+      "message": "Status updated to completed",
+      "details": null,
+      "timestamp": "2025-09-12T17:06:30.216503"
+    },
+    {
+      "test": "Get My Jobs",
+      "success": true,
+      "message": "Retrieved 1 jobs, 1 completed",
+      "details": null,
+      "timestamp": "2025-09-12T17:06:30.265993"
+    },
+    {
+      "test": "Invalid Job Status",
+      "success": true,
+      "message": "Correctly rejected invalid status",
+      "details": null,
+      "timestamp": "2025-09-12T17:06:30.275572"
+    }
+  ]
+}
