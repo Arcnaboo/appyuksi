@@ -32,7 +32,11 @@ interface Job {
   name: string;
   description: string;
   pickup_address: string;
+  pickup_lat?: number;
+  pickup_lng?: number;
   delivery_address: string;
+  delivery_lat?: number;
+  delivery_lng?: number;
   customer_phone: string;
   status: string;
   created_at: string;
