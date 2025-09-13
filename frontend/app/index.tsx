@@ -629,9 +629,6 @@ const styles = StyleSheet.create({
   backButton: {
     padding: 8,
   },
-  mapToggleButton: {
-    padding: 8,
-  },
   placeholder: {
     width: 40,
   },
