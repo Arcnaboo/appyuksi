@@ -51,7 +51,6 @@ export default function YuksiTempApp() {
   const [myJobs, setMyJobs] = useState<Job[]>([]);
   const [activeTab, setActiveTab] = useState<'available' | 'my-jobs'>('available');
   const [selectedJob, setSelectedJob] = useState<Job | null>(null);
-  const [showMap, setShowMap] = useState(false);
   const [locationPermission, setLocationPermission] = useState<Location.LocationPermissionResponse | null>(null);
 
   useEffect(() => {
