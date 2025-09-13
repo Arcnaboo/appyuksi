@@ -361,71 +361,107 @@ export default function YuksiTempApp() {
                   <html>
                   <head>
                     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
                     <style>
                       body { margin: 0; padding: 0; }
                       #map { width: 100%; height: 100vh; }
+                      .custom-div-icon {
+                        background: none;
+                        border: none;
+                      }
+                      .pickup-marker {
+                        width: 30px;
+                        height: 30px;
+                        background-color: #007AFF;
+                        border: 2px solid white;
+                        border-radius: 50%;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        color: white;
+                        font-weight: bold;
+                        font-size: 14px;
+                        box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+                      }
+                      .delivery-marker {
+                        width: 30px;
+                        height: 30px;
+                        background-color: #FF3B30;
+                        border: 2px solid white;
+                        border-radius: 50%;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        color: white;
+                        font-weight: bold;
+                        font-size: 14px;
+                        box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+                      }
                     </style>
                   </head>
                   <body>
                     <div id="map"></div>
+                    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
                     <script>
-                      function initMap() {
-                        const pickup = { lat: ${selectedJob.pickup_lat}, lng: ${selectedJob.pickup_lng} };
-                        const delivery = { lat: ${selectedJob.delivery_lat}, lng: ${selectedJob.delivery_lng} };
+                      try {
+                        const pickup = [${selectedJob.pickup_lat}, ${selectedJob.pickup_lng}];
+                        const delivery = [${selectedJob.delivery_lat}, ${selectedJob.delivery_lng}];
                         
-                        const bounds = new google.maps.LatLngBounds();
-                        bounds.extend(pickup);
-                        bounds.extend(delivery);
+                        // Calculate center point
+                        const centerLat = (pickup[0] + delivery[0]) / 2;
+                        const centerLng = (pickup[1] + delivery[1]) / 2;
                         
-                        const map = new google.maps.Map(document.getElementById("map"), {
-                          zoom: 13,
-                          center: pickup,
+                        // Initialize map
+                        const map = L.map('map').setView([centerLat, centerLng], 13);
+                        
+                        // Add OpenStreetMap tiles
+                        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                          attribution: '© OpenStreetMap contributors'
+                        }).addTo(map);
+                        
+                        // Custom pickup marker
+                        const pickupIcon = L.divIcon({
+                          className: 'custom-div-icon',
+                          html: '<div class="pickup-marker">A</div>',
+                          iconSize: [30, 30],
+                          iconAnchor: [15, 15]
                         });
                         
-                        new google.maps.Marker({
-                          position: pickup,
-                          map: map,
-                          title: "Alış Noktası",
-                          icon: {
-                            url: "data:image/svg+xml;charset=UTF-8,%3csvg width='20' height='20' xmlns='http://www.w3.org/2000/svg'%3e%3ccircle cx='10' cy='10' r='8' fill='%23007AFF'/%3e%3ctext x='10' y='14' text-anchor='middle' fill='white' font-size='12' font-weight='bold'%3eA%3c/text%3e%3c/svg%3e",
-                          scaledSize: new google.maps.Size(30, 30)
-                          }
+                        // Custom delivery marker
+                        const deliveryIcon = L.divIcon({
+                          className: 'custom-div-icon',
+                          html: '<div class="delivery-marker">B</div>',
+                          iconSize: [30, 30],
+                          iconAnchor: [15, 15]
                         });
                         
-                        new google.maps.Marker({
-                          position: delivery,
-                          map: map,
-                          title: "Teslimat Noktası",
-                          icon: {
-                            url: "data:image/svg+xml;charset=UTF-8,%3csvg width='20' height='20' xmlns='http://www.w3.org/2000/svg'%3e%3ccircle cx='10' cy='10' r='8' fill='%23FF3B30'/%3e%3ctext x='10' y='14' text-anchor='middle' fill='white' font-size='12' font-weight='bold'%3eB%3c/text%3e%3c/svg%3e",
-                            scaledSize: new google.maps.Size(30, 30)
-                          }
-                        });
+                        // Add markers
+                        L.marker(pickup, {icon: pickupIcon})
+                          .addTo(map)
+                          .bindPopup('<b>Alış Noktası</b><br>${selectedJob.pickup_address}');
                         
-                        const directionsService = new google.maps.DirectionsService();
-                        const directionsRenderer = new google.maps.DirectionsRenderer({
-                          polylineOptions: {
-                            strokeColor: "#007AFF",
-                            strokeWeight: 4
-                          }
-                        });
-                        directionsRenderer.setMap(map);
+                        L.marker(delivery, {icon: deliveryIcon})
+                          .addTo(map)
+                          .bindPopup('<b>Teslimat Noktası</b><br>${selectedJob.delivery_address}');
                         
-                        directionsService.route({
-                          origin: pickup,
-                          destination: delivery,
-                          travelMode: google.maps.TravelMode.DRIVING,
-                        }, (result, status) => {
-                          if (status === "OK") {
-                            directionsRenderer.setDirections(result);
-                          } else {
-                            map.fitBounds(bounds);
-                          }
-                        });
+                        // Draw a simple line between points
+                        const routeLine = L.polyline([pickup, delivery], {
+                          color: '#007AFF',
+                          weight: 4,
+                          opacity: 0.7
+                        }).addTo(map);
+                        
+                        // Fit map to show both markers
+                        const group = new L.featureGroup([
+                          L.marker(pickup),
+                          L.marker(delivery)
+                        ]);
+                        map.fitBounds(group.getBounds().pad(0.1));
+                        
+                      } catch (error) {
+                        document.body.innerHTML = '<div style="padding:20px;text-align:center;color:#666;">Harita yüklenirken hata oluştu</div>';
+                        console.error('Map loading error:', error);
                       }
-                    </script>
-                    <script async defer
-                      src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBFw0Qbyq9zTFTd-tUY6dO3ePIhqe0fU9_U&callback=initMap">
                     </script>
                   </body>
                   </html>
@@ -433,6 +469,13 @@ export default function YuksiTempApp() {
               }}
               javaScriptEnabled={true}
               domStorageEnabled={true}
+              startInLoadingState={true}
+              renderLoading={() => (
+                <View style={styles.mapLoadingContainer}>
+                  <ActivityIndicator size="large" color="#007AFF" />
+                  <Text style={styles.mapLoadingText}>Harita yükleniyor...</Text>
+                </View>
+              )}
             />
             
             <View style={styles.mapControls}>
