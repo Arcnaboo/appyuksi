@@ -314,7 +314,11 @@ async def get_my_jobs(current_user = Depends(get_current_user)):
             "name": job["name"],
             "description": job["description"],
             "pickup_address": job["pickup_address"],
+            "pickup_lat": job["pickup_location"]["coordinates"][1],  # lat
+            "pickup_lng": job["pickup_location"]["coordinates"][0],  # lng
             "delivery_address": job["delivery_address"],
+            "delivery_lat": job["delivery_location"]["coordinates"][1],  # lat
+            "delivery_lng": job["delivery_location"]["coordinates"][0],  # lng
             "customer_phone": job["customer_phone"],
             "status": job["status"],
             "created_at": job["created_at"].isoformat(),
