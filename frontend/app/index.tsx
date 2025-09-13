@@ -57,7 +57,30 @@ export default function YuksiTempApp() {
 
   useEffect(() => {
     checkAuthStatus();
+    requestLocationPermission();
   }, []);
+
+  const requestLocationPermission = async () => {
+    try {
+      const { status } = await Location.requestForegroundPermissionsAsync();
+      setLocationPermission({ status } as Location.LocationPermissionResponse);
+    } catch (error) {
+      console.error('Location permission error:', error);
+    }
+  };
+
+  const openNavigation = (latitude: number, longitude: number, address: string) => {
+    const url = Platform.select({
+      ios: `maps:${latitude},${longitude}`,
+      android: `google.navigation:q=${latitude},${longitude}`,
+      default: `https://www.google.com/maps/dir/?api=1&destination=${latitude},${longitude}`
+    });
+    
+    Linking.openURL(url).catch(() => {
+      // Fallback to Google Maps web
+      Linking.openURL(`https://www.google.com/maps/dir/?api=1&destination=${latitude},${longitude}`);
+    });
+  };
 
   useEffect(() => {
     if (isLoggedIn) {
