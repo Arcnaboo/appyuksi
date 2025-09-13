@@ -332,159 +332,126 @@ export default function YuksiTempApp() {
             <Ionicons name="arrow-back" size={24} color="#007AFF" />
           </TouchableOpacity>
           <Text style={styles.headerTitle}>İş Detayı</Text>
-          {hasCoordinates && (
-            <TouchableOpacity onPress={() => setShowMap(!showMap)} style={styles.mapToggleButton}>
-              <Ionicons name={showMap ? "list" : "map"} size={24} color="#007AFF" />
-            </TouchableOpacity>
-          )}
+          <View style={styles.placeholder} />
         </View>
 
-        {showMap && hasCoordinates ? (
-          <View style={styles.mapContainer}>
-            <MapView
-              style={styles.map}
-              provider={PROVIDER_GOOGLE}
-              initialRegion={{
-                latitude: (selectedJob.pickup_lat! + selectedJob.delivery_lat!) / 2,
-                longitude: (selectedJob.pickup_lng! + selectedJob.delivery_lng!) / 2,
-                latitudeDelta: Math.abs(selectedJob.pickup_lat! - selectedJob.delivery_lat!) * 2 + 0.01,
-                longitudeDelta: Math.abs(selectedJob.pickup_lng! - selectedJob.delivery_lng!) * 2 + 0.01,
-              }}
-            >
-              <Marker
-                coordinate={{
-                  latitude: selectedJob.pickup_lat!,
-                  longitude: selectedJob.pickup_lng!,
-                }}
-                title="Alış Noktası"
-                description={selectedJob.pickup_address}
-                pinColor="#007AFF"
-              />
-              <Marker
-                coordinate={{
-                  latitude: selectedJob.delivery_lat!,
-                  longitude: selectedJob.delivery_lng!,
-                }}
-                title="Teslimat Noktası"
-                description={selectedJob.delivery_address}
-                pinColor="#FF3B30"
-              />
-            </MapView>
-            
-            <View style={styles.mapControls}>
-              <TouchableOpacity 
-                style={styles.navigationButton}
-                onPress={() => openNavigation(selectedJob.pickup_lat!, selectedJob.pickup_lng!, selectedJob.pickup_address)}
-              >
-                <Ionicons name="navigate" size={20} color="white" />
-                <Text style={styles.navigationButtonText}>Alış Noktasına Git</Text>
-              </TouchableOpacity>
-              
-              <TouchableOpacity 
-                style={[styles.navigationButton, { backgroundColor: '#FF3B30' }]}
-                onPress={() => openNavigation(selectedJob.delivery_lat!, selectedJob.delivery_lng!, selectedJob.delivery_address)}
-              >
-                <Ionicons name="flag" size={20} color="white" />
-                <Text style={styles.navigationButtonText}>Teslimat Noktasına Git</Text>
-              </TouchableOpacity>
-            </View>
-          </View>
-        ) : (
-          <ScrollView style={styles.jobDetailContainer}>
-            <View style={styles.jobDetailCard}>
-              <View style={styles.jobDetailHeader}>
-                <Text style={styles.jobDetailTitle}>{selectedJob.name}</Text>
-                <View style={[styles.statusBadge, { backgroundColor: getStatusColor(selectedJob.status) }]}>
-                  <Text style={styles.statusBadgeText}>{getStatusText(selectedJob.status)}</Text>
-                </View>
+        <ScrollView style={styles.jobDetailContainer}>
+          <View style={styles.jobDetailCard}>
+            <View style={styles.jobDetailHeader}>
+              <Text style={styles.jobDetailTitle}>{selectedJob.name}</Text>
+              <View style={[styles.statusBadge, { backgroundColor: getStatusColor(selectedJob.status) }]}>
+                <Text style={styles.statusBadgeText}>{getStatusText(selectedJob.status)}</Text>
               </View>
+            </View>
 
-              <Text style={styles.jobDetailDescription}>{selectedJob.description}</Text>
+            <Text style={styles.jobDetailDescription}>{selectedJob.description}</Text>
 
-              <View style={styles.addressContainer}>
-                <View style={styles.addressItem}>
-                  <Ionicons name="location" size={20} color="#007AFF" />
-                  <View style={styles.addressTextContainer}>
-                    <Text style={styles.addressLabel}>Alış Adresi:</Text>
-                    <Text style={styles.addressText}>{selectedJob.pickup_address}</Text>
-                    {selectedJob.pickup_lat && selectedJob.pickup_lng && (
-                      <TouchableOpacity 
-                        style={styles.navigateButton}
-                        onPress={() => openNavigation(selectedJob.pickup_lat!, selectedJob.pickup_lng!, selectedJob.pickup_address)}
-                      >
-                        <Ionicons name="navigate" size={16} color="#007AFF" />
-                        <Text style={styles.navigateButtonText}>Navigasyon</Text>
-                      </TouchableOpacity>
-                    )}
-                  </View>
-                </View>
-
-                <View style={styles.addressItem}>
-                  <Ionicons name="flag" size={20} color="#FF3B30" />
-                  <View style={styles.addressTextContainer}>
-                    <Text style={styles.addressLabel}>Teslimat Adresi:</Text>
-                    <Text style={styles.addressText}>{selectedJob.delivery_address}</Text>
-                    {selectedJob.delivery_lat && selectedJob.delivery_lng && (
-                      <TouchableOpacity 
-                        style={styles.navigateButton}
-                        onPress={() => openNavigation(selectedJob.delivery_lat!, selectedJob.delivery_lng!, selectedJob.delivery_address)}
-                      >
-                        <Ionicons name="navigate" size={16} color="#FF3B30" />
-                        <Text style={styles.navigateButtonText}>Navigasyon</Text>
-                      </TouchableOpacity>
-                    )}
-                  </View>
-                </View>
-
-                <View style={styles.addressItem}>
-                  <Ionicons name="call" size={20} color="#34C759" />
-                  <View style={styles.addressTextContainer}>
-                    <Text style={styles.addressLabel}>Müşteri Telefon:</Text>
-                    <Text style={styles.addressText}>{selectedJob.customer_phone}</Text>
+            <View style={styles.addressContainer}>
+              <View style={styles.addressItem}>
+                <Ionicons name="location" size={20} color="#007AFF" />
+                <View style={styles.addressTextContainer}>
+                  <Text style={styles.addressLabel}>Alış Adresi:</Text>
+                  <Text style={styles.addressText}>{selectedJob.pickup_address}</Text>
+                  {selectedJob.pickup_lat && selectedJob.pickup_lng && (
                     <TouchableOpacity 
                       style={styles.navigateButton}
-                      onPress={() => Linking.openURL(`tel:${selectedJob.customer_phone}`)}
+                      onPress={() => openNavigation(selectedJob.pickup_lat!, selectedJob.pickup_lng!, selectedJob.pickup_address)}
                     >
-                      <Ionicons name="call" size={16} color="#34C759" />
-                      <Text style={styles.navigateButtonText}>Ara</Text>
+                      <Ionicons name="navigate" size={16} color="#007AFF" />
+                      <Text style={styles.navigateButtonText}>Navigasyon</Text>
                     </TouchableOpacity>
-                  </View>
+                  )}
                 </View>
               </View>
 
-              {selectedJob.status !== 'completed' && (
-                <View style={styles.actionButtons}>
-                  {selectedJob.status === 'accepted' && (
+              <View style={styles.addressItem}>
+                <Ionicons name="flag" size={20} color="#FF3B30" />
+                <View style={styles.addressTextContainer}>
+                  <Text style={styles.addressLabel}>Teslimat Adresi:</Text>
+                  <Text style={styles.addressText}>{selectedJob.delivery_address}</Text>
+                  {selectedJob.delivery_lat && selectedJob.delivery_lng && (
                     <TouchableOpacity 
-                      style={[styles.statusButton, { backgroundColor: '#FF3B30' }]}
-                      onPress={() => updateJobStatus(selectedJob.id, 'en_route')}
+                      style={styles.navigateButton}
+                      onPress={() => openNavigation(selectedJob.delivery_lat!, selectedJob.delivery_lng!, selectedJob.delivery_address)}
                     >
-                      <Text style={styles.statusButtonText}>Yola Çık</Text>
-                    </TouchableOpacity>
-                  )}
-                  
-                  {selectedJob.status === 'en_route' && (
-                    <TouchableOpacity 
-                      style={[styles.statusButton, { backgroundColor: '#34C759' }]}
-                      onPress={() => updateJobStatus(selectedJob.id, 'delivered')}
-                    >
-                      <Text style={styles.statusButtonText}>Teslim Edildi</Text>
-                    </TouchableOpacity>
-                  )}
-                  
-                  {selectedJob.status === 'delivered' && (
-                    <TouchableOpacity 
-                      style={[styles.statusButton, { backgroundColor: '#8E8E93' }]}
-                      onPress={() => updateJobStatus(selectedJob.id, 'completed')}
-                    >
-                      <Text style={styles.statusButtonText}>İşi Tamamla</Text>
+                      <Ionicons name="navigate" size={16} color="#FF3B30" />
+                      <Text style={styles.navigateButtonText}>Navigasyon</Text>
                     </TouchableOpacity>
                   )}
                 </View>
-              )}
+              </View>
+
+              <View style={styles.addressItem}>
+                <Ionicons name="call" size={20} color="#34C759" />
+                <View style={styles.addressTextContainer}>
+                  <Text style={styles.addressLabel}>Müşteri Telefon:</Text>
+                  <Text style={styles.addressText}>{selectedJob.customer_phone}</Text>
+                  <TouchableOpacity 
+                    style={styles.navigateButton}
+                    onPress={() => Linking.openURL(`tel:${selectedJob.customer_phone}`)}
+                  >
+                    <Ionicons name="call" size={16} color="#34C759" />
+                    <Text style={styles.navigateButtonText}>Ara</Text>
+                  </TouchableOpacity>
+                </View>
+              </View>
             </View>
-          </ScrollView>
-        )}
+
+            {hasCoordinates && (
+              <View style={styles.mapLinksContainer}>
+                <Text style={styles.mapLinksTitle}>Harita & Navigasyon</Text>
+                <View style={styles.mapLinksButtons}>
+                  <TouchableOpacity 
+                    style={styles.mapLinkButton}
+                    onPress={() => openNavigation(selectedJob.pickup_lat!, selectedJob.pickup_lng!, selectedJob.pickup_address)}
+                  >
+                    <Ionicons name="location" size={20} color="white" />
+                    <Text style={styles.mapLinkButtonText}>Alış Noktasına Git</Text>
+                  </TouchableOpacity>
+                  
+                  <TouchableOpacity 
+                    style={[styles.mapLinkButton, { backgroundColor: '#FF3B30' }]}
+                    onPress={() => openNavigation(selectedJob.delivery_lat!, selectedJob.delivery_lng!, selectedJob.delivery_address)}
+                  >
+                    <Ionicons name="flag" size={20} color="white" />
+                    <Text style={styles.mapLinkButtonText}>Teslimat Noktasına Git</Text>
+                  </TouchableOpacity>
+                </View>
+              </View>
+            )}
+
+            {selectedJob.status !== 'completed' && (
+              <View style={styles.actionButtons}>
+                {selectedJob.status === 'accepted' && (
+                  <TouchableOpacity 
+                    style={[styles.statusButton, { backgroundColor: '#FF3B30' }]}
+                    onPress={() => updateJobStatus(selectedJob.id, 'en_route')}
+                  >
+                    <Text style={styles.statusButtonText}>Yola Çık</Text>
+                  </TouchableOpacity>
+                )}
+                
+                {selectedJob.status === 'en_route' && (
+                  <TouchableOpacity 
+                    style={[styles.statusButton, { backgroundColor: '#34C759' }]}
+                    onPress={() => updateJobStatus(selectedJob.id, 'delivered')}
+                  >
+                    <Text style={styles.statusButtonText}>Teslim Edildi</Text>
+                  </TouchableOpacity>
+                )}
+                
+                {selectedJob.status === 'delivered' && (
+                  <TouchableOpacity 
+                    style={[styles.statusButton, { backgroundColor: '#8E8E93' }]}
+                    onPress={() => updateJobStatus(selectedJob.id, 'completed')}
+                  >
+                    <Text style={styles.statusButtonText}>İşi Tamamla</Text>
+                  </TouchableOpacity>
+                )}
+              </View>
+            )}
+          </View>
+        </ScrollView>
       </SafeAreaView>
     );
   }
