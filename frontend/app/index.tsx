@@ -82,6 +82,16 @@ export default function YuksiTempApp() {
     });
   };
 
+  const generateMapUrl = (pickup_lat: number, pickup_lng: number, delivery_lat: number, delivery_lng: number) => {
+    const center_lat = (pickup_lat + delivery_lat) / 2;
+    const center_lng = (pickup_lng + delivery_lng) / 2;
+    
+    const markers = `&markers=color:blue%7Clabel:A%7C${pickup_lat},${pickup_lng}&markers=color:red%7Clabel:B%7C${delivery_lat},${delivery_lng}`;
+    const path = `&path=color:0x0000ff%7Cweight:5%7C${pickup_lat},${pickup_lng}%7C${delivery_lat},${delivery_lng}`;
+    
+    return `https://maps.googleapis.com/maps/api/staticmap?center=${center_lat},${center_lng}&zoom=13&size=600x400${markers}${path}&key=AIzaSyBFw0Qbyq9zTFTd-tUY6dO3ePIhqe0fU9_U`;
+  };
+
   useEffect(() => {
     if (isLoggedIn) {
       loadJobs();
